@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "capture",
+  "id": "tthallos.rednote",
+  "sourceType": "rednote",
+  "name": "RedNote",
+  "shortBadge": "XHS",
+  "version": "1.0.0",
+  "description": "Capture RedNote (小红书) favorites, likes, full note copy, hashtags, and offline gallery photos via Sottle Capture's declarative anti-risk engine.",
+  "author": "tthallos",
+  "homepage": "https://github.com/tthallos/sottle-capture-rednote",
+  "icon": {
+    "sfSymbol": "book.closed"
+  },
+  "capture": {
+    "entry": "recipe.json",
+    "domains": ["www.xiaohongshu.com"],
+    "matchPatterns": ["https://www.xiaohongshu.com/*"],
+    "subtitle": "RedNote Favorites & Likes"
+  },
+  "capabilities": {
+    "discoverable": true,
+    "pairable": true,
+    "contentFormat": "markdown",
+    "curationLens": "inspiration",
+    "supportsIncremental": true,
+    "supportsResolve": false,
+    "supportsDelete": false
+  },
+  "permissions": {
+    "filesystem": [],
+    "network": ["www.xiaohongshu.com"]
+  },
+  "configSchema": []
+}

@@ -1,0 +1,98 @@
+{
+  "recipeVersion": 1,
+  "site": "rednote",
+  "displayName": "RedNote (小红书)",
+  "domains": ["www.xiaohongshu.com"],
+  "matchPatterns": ["https://www.xiaohongshu.com/*"],
+  "profile": {
+    "entryUrl": "https://www.xiaohongshu.com/explore",
+    "userLinkSelector": "li.user.side-bar-component a[href^='/user/profile/'], a.link-wrapper[href^='/user/profile/']",
+    "userIdRegex": "/user/profile/([a-zA-Z0-9]+)"
+  },
+  "collections": [
+    {
+      "id": "bookmark",
+      "label": "Bookmark",
+      "nativeLabel": "收藏",
+      "urlTemplate": "https://www.xiaohongshu.com/user/profile/{userId}?tab=fav&subTab=note",
+      "urlMatchRegex": "[?&]tab=fav",
+      "tabTextMatches": ["收藏"]
+    },
+    {
+      "id": "like",
+      "label": "Like",
+      "nativeLabel": "赞过",
+      "urlTemplate": "https://www.xiaohongshu.com/user/profile/{userId}?tab=liked",
+      "urlMatchRegex": "[?&]tab=liked",
+      "tabTextMatches": ["赞过"]
+    }
+  ],
+  "card": {
+    "selector": "section.note-item",
+    "idAttr": "data-note-id",
+    "idUrlRegex": "/(?:explore|user/profile/[^/]+)/([a-fA-F0-9]{16,32})",
+    "canonicalUrlTemplate": "https://www.xiaohongshu.com/explore/{id}",
+    "clickTargetSelector": "a.cover",
+    "urlSelector": "a[href^='/explore/'], a.cover",
+    "titleSelector": ".footer a.title span, .footer a.title",
+    "authorSelector": ".footer .author .name",
+    "authorUrlSelector": ".footer a.author",
+    "coverImgSelector": "a.cover img",
+    "likeCountSelector": ".footer .like-wrapper .count",
+    "likeActiveSelector": ".footer .like-wrapper.like-active"
+  },
+  "detail": {
+    "containerSelector": "#noteContainer, div.note-detail-mask",
+    "idAttr": "note-id",
+    "idUrlRegex": "/(?:explore|user/profile/[^/]+)/([a-fA-F0-9]{16,32})",
+    "closeSelector": ".note-detail-mask .close-circle, .close-box",
+    "titleSelector": "#detail-title, .note-content .title",
+    "descSelector": "#detail-desc .note-text, #detail-desc",
+    "tagSelector": "#detail-desc a#hash-tag, #detail-desc a.tag",
+    "authorSelector": "#noteContainer .interaction-container .author-wrapper .username, #noteContainer .author-wrapper .username",
+    "authorUrlSelector": "#noteContainer .interaction-container .author-wrapper a.name",
+    "dateSelector": "#noteContainer .bottom-container .date",
+    "galleryImgSelector": "#noteContainer .swiper-slide:not(.swiper-slide-duplicate) img",
+    "galleryIndexAttr": "data-swiper-slide-index",
+    "excludeImgClass": "note-content-emoji"
+  },
+  "liveActions": {
+    "likeTriggerSelector": ".engage-bar-container .like-wrapper, section.note-item .footer .like-wrapper",
+    "collectTriggerSelector": ".engage-bar-container .collect-wrapper",
+    "activeClass": "like-active",
+    "collectActiveClass": "collected"
+  },
+  "riskSignals": {
+    "loginUrlPatterns": ["/login", "/website-login"],
+    "blockUrlPatterns": ["/website-login/error", "/browseSearch/notFound"],
+    "captchaSelectors": ["div.red-captcha-slider", ".captcha-container", "#red-captcha"],
+    "blockTextPatterns": [
+      "检测到帐号异常",
+      "访问频次异常",
+      "请稍后再试",
+      "滑动验证",
+      "安全验证",
+      "请完成安全验证",
+      "当前笔记暂时无法浏览"
+    ]
+  },
+  "antiRisk": {
+    "requireVisibleWindow": true,
+    "initialSettleMinMs": 2000,
+    "initialSettleMaxMs": 3400,
+    "scrollDelayMinMs": 1700,
+    "scrollDelayMaxMs": 3600,
+    "scrollStepMinPx": 520,
+    "scrollStepMaxPx": 980,
+    "readingPauseEvery": 5,
+    "readingPauseMinMs": 3200,
+    "readingPauseMaxMs": 6200,
+    "modalDelayMinMs": 4500,
+    "modalDelayMaxMs": 8500,
+    "maxItemsPerCollection": 80,
+    "maxHydrationsPerRun": 5,
+    "stopAfterConsecutiveExisting": 5,
+    "cooldownMinutes": 60,
+    "defaultAutoSyncMinutes": 0
+  }
+}
