@@ -4,11 +4,10 @@ Community declarative capture plugin (`kind: "capture"`) for **Sottle** that syn
 
 ## How It Works
 
-This plugin contains **zero executable JavaScript** — only `manifest.json` and a pure declarative JSON `recipe.json` executed locally by **Sottle Capture v1.1+**'s built-in Isolated-World Capture & Anti-Risk Engine:
+This plugin contains **zero executable JavaScript** — only `manifest.json` and a pure declarative JSON `recipe.json` executed locally on-demand by **Sottle Capture v1.1+**'s built-in Isolated-World Capture & Anti-Risk Engine:
 
-- **Live Click Capture**: Like or bookmark a note on `www.xiaohongshu.com` to archive it immediately.
-- **Passive Browse & Lossless Upgrade**: Naturally browsing your Favorites/Likes syncs new cards, and opening any note detail modal upgrades the saved item with full body text, `#hashtags`, and all gallery images.
-- **Manual Catch-Up & Optional Schedule**: Sync notes you saved on mobile directly from **Sottle Capture Dashboard → Site Plugins** with human-paced scrolling, incremental early-stop (stops after 5 already-saved notes), in-page modal detail hydration, and an instant 60-minute circuit breaker if any verification prompt appears.
+- **Zero Always-On Page Surveillance**: No persistent click hooks, scroll listeners, or `MutationObserver` injected into tabs you normally browse.
+- **Manual Catch-Up & Optional Schedule**: Sync notes you saved on mobile or desktop directly from **Sottle Capture Dashboard → Site Plugins** with human-paced scrolling, incremental early-stop (stops after 5 already-saved notes), in-page modal detail hydration, and an instant 60-minute circuit breaker if any verification prompt appears.
 - **Permanent Offline Media**: Captures already-loaded cover and gallery photos directly from the browser canvas into Sottle's local `sottle-capture://` store so images never break when signed CDN URLs expire.
 
 ## Privacy & Safety
